@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - JavaScript Code Protection Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h1, h2, h3 {
+            color: #007bff;
+        }
+        .pricing-tiers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .tier {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tier h3 {
+            text-align: center;
+        }
+        .tier ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .tier li {
+            margin-bottom: 10px;
+        }
+        .cta-button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .faq {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .testimonial {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        @media (max-width: 768px) {
+            .pricing-tiers {
+                flex-direction: column;
+                align-items: center;
+            }
+            .tier {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JavaScript Code Protection Service - Pricing</h1>
+        <p>Secure your JavaScript code with our advanced protection solutions. Choose the plan that fits your needs.</p>
+    </header>
+
+    <main>
+        <section id="overview">
+            <h2>Overview of Pricing</h2>
+            <p>Our JavaScript code protection service offers flexible pricing tiers designed to cater to developers, small businesses, enterprises, and everyone in between. Whether you're just starting out or managing large-scale applications, we have a plan that provides robust obfuscation, encryption, and anti-tampering features to safeguard your intellectual property. Pricing is based on usage, features included, and support levels. All plans include basic obfuscation, while higher tiers unlock advanced protections like runtime encryption and real-time monitoring.</p>
+            <p>Benefits of our service include reduced code readability, prevention of reverse engineering, and compliance with industry standards. Limitations vary by tier, such as file size restrictions or API call limits. Use cases range from personal projects to commercial applications requiring enterprise-grade security.</p>
+        </section>
+
+        <section id="tiers">
+            <h2>Pricing Tiers</h2>
+            <div class="pricing-tiers">
+                <div class="tier">
+                    <h3>Free</h3>
+                    <p><strong>$0/month</strong></p>
+                    <p>Perfect for hobbyists and small personal projects. Get started with basic code protection without any cost.</p>
+                    <ul>
+                        <li>Basic obfuscation for up to 5 files</li>
+                        <li>Minification included</li>
+                        <li>Community support</li>
+                        <li>Limitations: No encryption, limited to 10KB per file, no API access</li>
+                        <li>Use cases: Personal websites, learning projects</li>
+                        <li>Benefits: Easy to use, no commitment</li>
+                    </ul>
+                    <a href="#signup" class="cta-button">Get Started</a>
+                </div>
+                <div class="tier">
+                    <h3>Basic</h3>
+                    <p><strong>$9.99/month</strong></p>
+                    <p>Ideal for freelancers and small teams. Enhanced protection for growing projects.</p>
+                    <ul>
+                        <li>Advanced obfuscation for up to 50 files</li>
+                        <li>String encryption</li>
+                        <li>Email support</li>
+                        <li>Limitations: Up to 100KB per file, 1GB total storage</li>
+                        <li>Use cases: Small business websites, freelance apps</li>
+                        <li>Benefits: Affordable, reliable protection, faster processing</li>
+                    </ul>
+                    <a href="#signup" class="cta-button">Choose Basic</a>
+                </div>
+                <div class="tier">
+                    <h3>Pro</h3>
+                    <p><strong>$29.99/month</strong></p>
+                    <p>For professional developers and mid-sized companies. Comprehensive security features.</p>
+                    <ul>
+                        <li>Full obfuscation and encryption for unlimited files</li>
+                        <li>Anti-debugging and anti-tampering</li>
+                        <li>Priority support</li>
+                        <li>Limitations: Up to 500KB per file, 10GB storage</li>
+                        <li>Use cases: E-commerce sites, SaaS applications</li>
+                        <li>Benefits: High security, scalability, detailed analytics</li>
+                    </ul>
+                    <a href="#signup" class="cta-button">Go Pro</a>
+                </div>
+                <div class="tier">
+                    <h3>Enterprise</h3>
+                    <p><strong>$99.99/month</strong></p>
+                    <p>Tailored for large organizations. Custom solutions with dedicated support.</p>
+                    <ul>
+                        <li>All Pro features plus custom integrations</li>
+                        <li>Runtime monitoring and alerts</li>
+                        <li>Dedicated account manager</li>
+                        <li>Limitations: None (custom limits)</li>
+                        <li>Use cases: Large-scale enterprise apps, financial systems</li>
+                        <li>Benefits: Maximum protection, compliance support, SLA guarantees</li>
+                    </ul>
+                    <a href="#signup" class="cta-button">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison">
+            <h2>Plan Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Free</th>
+                        <th>Basic</th>
+                        <th>Pro</th>
+                        <th>Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Obfuscation Level</td>
+                        <td>Basic</td>
+                        <td>Advanced</td>
+                        <td>Full</td>
+                        <td>Custom</td>
+                    </tr>
+                    <tr>
+                        <td>File Limit</td>
+                        <td>5</td>
+                        <td>50</td>
+                        <td>Unlimited</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Encryption</td>
+                        <td>No</td>
+                        <td>Strings</td>
+                        <td>Full</td>
+                        <td>Full + Runtime</td>
+                    </tr>
+                    <tr>
+                        <td>Support</td>
+                        <td>Community</td>
+                        <td>Email</td>
+                        <td>Priority</td>
+                        <td>Dedicated</td>
+                    </tr>
+                    <tr>
+                        <td>Storage</td>
+                        <td>N/A</td>
+                        <td>1GB</td>
+                        <td>10GB</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Analytics</td>
+                        <td>No</td>
+                        <td>Basic</td>
+                        <td>Detailed</td>
+                        <td>Advanced</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="faqs">
+            <h2>FAQs About Billing</h2>
+            <div class="faq">
+                <h3>What payment methods do you accept?</h3>
+                <p>We accept credit cards, PayPal, and bank transfers for Enterprise plans.</p>
+            </div>
+            <div class="faq">
+                <h3>Can I change my plan anytime?</h3>
+                <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.</p>
+            </div>
+            <div class="faq">
+                <h3>Is there a free trial?</h3>
+                <p>The Free tier allows unlimited testing. Paid plans offer a 14-day trial.</p>
+            </div>
+            <div class="faq">
+                <h3>What happens if I exceed my limits?</h3>
+                <p>You'll receive a notification. Upgrade to continue or pay overage fees.</p>
+            </div>
+            <div class="faq">
+                <h3>Do you offer refunds?</h3>
+                <p>Refunds are available within 30 days for paid plans if unsatisfied.</p>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>Testimonials</h2>
+            <div class="testimonial">
+                <p>"The Pro plan saved us from code theft. Highly recommend!" - John D., Developer</p>
+            </div>
+            <div class="testimonial">
+                <p>"Enterprise support is top-notch. Our app is now secure." - Sarah L., CTO</p>
+            </div>
+            <div class="testimonial">
+                <p>"Started with Free, now on Basic. Great value!" - Mike T., Freelancer</p>
+            </div>
+        </section>
+
+        <section id="cta">
+            <h2>Ready to Protect Your Code?</h2>
+            <p>Sign up today and secure your JavaScript applications.</p>
+            <a href="#signup" class="cta-button">Sign Up Now</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 JavaScript Code Protection Service. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Code Protection Tool - Documentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: #fff; padding: 1rem; text-align: center; }
+        nav { background-color: #444; padding: 0.5rem; }
+        nav ul { list-style: none; padding: 0; text-align: center; }
+        nav ul li { display: inline; margin: 0 1rem; }
+        nav a { color: #fff; text-decoration: none; }
+        main { padding: 2rem; max-width: 1200px; margin: auto; background-color: #fff; }
+        section { margin-bottom: 2rem; }
+        h1, h2, h3 { color: #333; }
+        code { background-color: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; }
+        pre { background-color: #f4f4f4; padding: 1rem; border-radius: 4px; overflow-x: auto; }
+        footer { background-color: #333; color: #fff; text-align: center; padding: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JavaScript Code Protection Tool Documentation</h1>
+        <p>Comprehensive guide to securing your JavaScript code</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#getting-started">Getting Started</a></li>
+            <li><a href="#api-reference">API Reference</a></li>
+            <li><a href="#code-examples">Code Examples</a></li>
+            <li><a href="#tutorials">Tutorials</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+            <p>Welcome to the JavaScript Code Protection Tool! This tool helps you obfuscate, minify, and protect your JavaScript code from reverse engineering and unauthorized use. Follow these steps to get started.</p>
+            <h3>Installation</h3>
+            <p>To install the tool, you can download it from our official repository or use npm if available.</p>
+            <pre><code>npm install js-code-protection-tool</code></pre>
+            <h3>Basic Usage</h3>
+            <p>After installation, you can run the tool on your JavaScript files. Here's a simple command:</p>
+            <pre><code>jsprotect input.js -o output.js</code></pre>
+            <p>This will process <code>input.js</code> and generate a protected version in <code>output.js</code>.</p>
+            <h3>Configuration</h3>
+            <p>Create a configuration file named <code>jsprotect.config.json</code> in your project root to customize the protection settings.</p>
+            <pre><code>{
+  "obfuscation": {
+    "renameVariables": true,
+    "removeComments": true,
+    "compress": true
+  },
+  "encryption": {
+    "enable": false,
+    "key": "your-secret-key"
+  }
+}</code></pre>
+            <p>Refer to the API Reference for all available options.</p>
+        </section>
+
+        <section id="api-reference">
+            <h2>API Reference</h2>
+            <p>The JavaScript Code Protection Tool provides a programmatic API for integration into build processes or custom scripts.</p>
+            <h3>Class: JSProtector</h3>
+            <p>The main class for code protection.</p>
+            <h4>Constructor</h4>
+            <pre><code>const protector = new JSProtector(options);</code></pre>
+            <ul>
+                <li><strong>options</strong> (Object): Configuration options.</li>
+            </ul>
+            <h4>Methods</h4>
+            <h5>protect(code, callback)</h5>
+            <p>Protects the given JavaScript code.</p>
+            <ul>
+                <li><strong>code</strong> (String): The JavaScript code to protect.</li>
+                <li><strong>callback</strong> (Function): Callback function with signature <code>(error, protectedCode)</code>.</li>
+            </ul>
+            <pre><code>protector.protect('console.log("Hello");', (err, result) => {
+  if (err) console.error(err);
+  else console.log(result);
+});</code></pre>
+            <h5>protectFile(inputPath, outputPath, callback)</h5>
+            <p>Protects a file and saves the result to another file.</p>
+            <ul>
+                <li><strong>inputPath</strong> (String): Path to the input file.</li>
+                <li><strong>outputPath</strong> (String): Path to the output file.</li>
+                <li><strong>callback</strong> (Function): Callback function.</li>
+            </ul>
+            <h3>Options</h3>
+            <ul>
+                <li><strong>obfuscation.renameVariables</strong> (Boolean): Rename variables to meaningless names. Default: true.</li>
+                <li><strong>obfuscation.removeComments</strong> (Boolean): Remove all comments. Default: true.</li>
+                <li><strong>obfuscation.compress</strong> (Boolean): Compress the code. Default: true.</li>
+                <li><strong>encryption.enable</strong> (Boolean): Enable encryption. Default: false.</li>
+                <li><strong>encryption.key</strong> (String): Encryption key if enabled.</li>
+            </ul>
+        </section>
+
+        <section id="code-examples">
+            <h2>Code Examples</h2>
+            <p>Here are some practical examples of using the JavaScript Code Protection Tool.</p>
+            <h3>Example 1: Basic Obfuscation</h3>
+            <pre><code>const JSProtector = require('js-code-protection-tool');
+
+const protector = new JSProtector({
+  obfuscation: {
+    renameVariables: true,
+    removeComments: true,
+    compress: true
+  }
+});
+
+const code = `
+function helloWorld() {
+  console.log('Hello, World!');
+}
+helloWorld();
+`;
+
+protector.protect(code, (err, protectedCode) => {
+  if (err) {
+    console.error('Error:', err);
+  } else {
+    console.log('Protected Code:');
+    console.log(protectedCode);
+  }
+});</code></pre>
+            <h3>Example 2: File Protection</h3>
+            <pre><code>const JSProtector = require('js-code-protection-tool');
+
+const protector = new JSProtector();
+
+protector.protectFile('./src/app.js', './dist/app.protected.js', (err) => {
+  if (err) {
+    console.error('Error protecting file:', err);
+  } else {
+    console.log('File protected successfully!');
+  }
+});</code></pre>
+            <h3>Example 3: With Encryption</h3>
+            <pre><code>const JSProtector = require('js-code-protection-tool');
+
+const protector = new JSProtector({
+  obfuscation: {
+    renameVariables: true,
+    compress: true
+  },
+  encryption: {
+    enable: true,
+    key: 'my-secret-key-123'
+  }
+});
+
+protector.protect('var secret = "hidden";', (err, result) => {
+  console.log(result);
+});</code></pre>
+        </section>
+
+        <section id="tutorials">
+            <h2>Tutorials</h2>
+            <p>Step-by-step tutorials to help you master the JavaScript Code Protection Tool.</p>
+            <article>
+                <h3>Tutorial 1: Protecting a Simple Web App</h3>
+                <ol>
+                    <li>Install the tool: <code>npm install js-code-protection-tool</code></li>
+                    <li>Create a new JavaScript file, e.g., <code>app.js</code> with your code.</li>
+                    <li>Run the protection: <code>jsprotect app.js -o app.protected.js</code></li>
+                    <li>Replace the original script tag in your HTML with the protected version.</li>
+                    <li>Test your app to ensure functionality remains intact.</li>
+                </ol>
+            </article>
+            <article>
+                <h3>Tutorial 2: Integrating with Build Tools</h3>
+                <p>Integrate the tool into your build process using tools like Webpack or Gulp.</p>
+                <h4>Webpack Integration</h4>
+                <pre><code>const JSProtectorPlugin = require('js-code-protection-webpack-plugin');
+
+module.exports = {
+  // ... other config
+  plugins: [
+    new JSProtectorPlugin({
+      include: /\.js$/,
+      options: {
+        obfuscation: { renameVariables: true }
+      }
+    })
+  ]
+};</code></pre>
+                <h4>Gulp Integration</h4>
+                <pre><code>const gulp = require('gulp');
+const jsprotect = require('gulp-js-code-protection');
+
+gulp.task('protect', function() {
+  return gulp.src('src/**/*.js')
+    .pipe(jsprotect({
+      obfuscation: { compress: true }
+    }))
+    .pipe(gulp.dest('dist/'));
+});</code></pre>
+            </article>
+            <article>
+                <h3>Tutorial 3: Advanced Configuration</h3>
+                <p>Learn to fine-tune protection settings for optimal security and performance.</p>
+                <ol>
+                    <li>Analyze your code for sensitive parts.</li>
+                    <li>Create a detailed config file.</li>
+                    <li>Test different combinations of options.</li>
+                    <li>Measure performance impact.</li>
+                    <li>Iterate and refine.</li>
+                </ol>
+            </article>
+        </section>
+
+        <section id="faqs">
+            <h2>Frequently Asked Questions</h2>
+            <dl>
+                <dt>Is the protected code completely secure?</dt>
+                <dd>No protection is 100% foolproof, but our tool significantly increases the difficulty of reverse engineering.</dd>
+                <dt>Does protection affect performance?</dt>
+                <dd>Minimal impact; compression often improves load times.</dd>
+                <dt>Can I protect Node.js code?</dt>
+                <dd>Yes, the tool works for both browser and server-side JavaScript.</dd>
+                <dt>What about source maps?</dt>
+                <dd>Source maps are removed by default to enhance protection.</dd>
+                <dt>Is there a free version?</dt>
+                <dd>Basic features are free; advanced encryption requires a license.</dd>
+            </dl>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+            <p>Common issues and their solutions.</p>
+            <h3>Issue: Protected code doesn't run</h3>
+            <p>Check for syntax errors in the original code. The tool preserves functionality but may expose underlying issues.</p>
+            <h3>Issue: Variables not renamed</h3>
+            <p>Ensure <code>renameVariables</code> is set to true in your config.</p>
+            <h3>Issue: File not found error</h3>
+            <p>Verify the input file path is correct and the file exists.</p>
+            <h3>Issue: Encryption not working</h3>
+            <p>Make sure you have a valid license for encryption features.</p>
+            <h3>Debugging Tips</h3>
+            <ul>
+                <li>Use the <code>--verbose</code> flag for detailed output.</li>
+                <li>Test with small code snippets first.</li>
+                <li>Check the console for error messages.</li>
+            </ul>
+        </section>
+
+        <section id="changelog">
+            <h2>Changelog</h2>
+            <h3>Version 2.1.0 (Latest)</h3>
+            <ul>
+                <li>Added support for ES6+ syntax protection</li>
+                <li>Improved compression algorithm</li>
+                <li>Fixed bug with async/await handling</li>
+            </ul>
+            <h3>Version 2.0.0</h3>
+            <ul>
+                <li>Major rewrite for better performance</li>
+                <li>Added encryption feature</li>
+                <li>Removed deprecated options</li>
+            </ul>
+            <h3>Version 1.5.0</h3>
+            <ul>
+                <li>Enhanced obfuscation techniques</li>
+                <li>Added API for programmatic use</li>
+                <li>Bug fixes for minification</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 JavaScript Code Protection Tool. All rights reserved.</p>
+    </footer>
+</body>
+</html>
